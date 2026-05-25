@@ -89,6 +89,7 @@ import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
 } from "../../shared/string-coerce.js";
+import { uniqueStrings } from "../../shared/string-normalization.js";
 import { createRunningTaskRun, finalizeTaskRunByRunId } from "../../tasks/detached-task-runtime.js";
 import type { TaskStatus } from "../../tasks/task-registry.types.js";
 import {
@@ -439,7 +440,7 @@ function resolveAgentDedupeKeys(params: {
   if (approvalId) {
     keys.push(`agent:exec-approval-followup:${approvalId}`);
   }
-  return [...new Set(keys)];
+  return uniqueStrings(keys);
 }
 
 function readGatewayDedupeEntry(params: {
