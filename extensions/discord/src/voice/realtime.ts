@@ -25,7 +25,7 @@ import {
 } from "openclaw/plugin-sdk/realtime-voice";
 import { createSubsystemLogger } from "openclaw/plugin-sdk/runtime-env";
 import { formatErrorMessage } from "openclaw/plugin-sdk/ssrf-runtime";
-import { asBoolean } from "openclaw/plugin-sdk/string-coerce-runtime";
+import { asBoolean, uniqueStrings } from "openclaw/plugin-sdk/string-coerce-runtime";
 import { maybeControlDiscordVoiceAgentRun } from "./agent-control.js";
 import {
   convertDiscordPcm48kStereoToRealtimePcm24kMono,
@@ -537,7 +537,7 @@ function resolveDiscordRealtimeWakeNames(params: {
     ?.map((name) => normalizeWakeName(name))
     .filter((name): name is string => Boolean(name));
   if (configured && configured.length > 0) {
-    return sortWakeNames(Array.from(new Set(configured)));
+    return sortWakeNames(uniqueStrings(configured));
   }
   const agent = params.cfg.agents?.list?.find((candidate) => candidate.id === params.agentId);
   const configuredAgentNames = [agent?.name, agent?.identity?.name]
@@ -552,7 +552,7 @@ function resolveDiscordRealtimeWakeNames(params: {
       : [normalizeWakeName(params.agentId), ...productWakeNames].filter((name): name is string =>
           Boolean(name),
         );
-  return sortWakeNames(Array.from(new Set(defaults)));
+  return sortWakeNames(uniqueStrings(defaults));
 }
 
 function sortWakeNames(wakeNames: string[]): string[] {
