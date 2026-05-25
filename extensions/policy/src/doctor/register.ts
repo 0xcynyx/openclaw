@@ -7,7 +7,7 @@ import {
   type HealthFinding,
 } from "openclaw/plugin-sdk/health";
 import { normalizeProviderId } from "openclaw/plugin-sdk/provider-model-shared";
-import { isRecord } from "openclaw/plugin-sdk/string-coerce-runtime";
+import { isRecord, uniqueStrings } from "openclaw/plugin-sdk/string-coerce-runtime";
 import {
   collectPolicyEvidence,
   createPolicyAttestation,
@@ -2213,7 +2213,7 @@ function toolRequiredDenyFindings(
   if (required.length === 0) {
     return [];
   }
-  const requiredTools = [...new Set(required.flatMap(expandPolicyToolRequirement))];
+  const requiredTools = uniqueStrings(required.flatMap(expandPolicyToolRequirement));
   const findings: HealthFinding[] = [];
   for (const entry of toolPostureEntries(evidence, "deny")) {
     for (const tool of requiredTools) {
